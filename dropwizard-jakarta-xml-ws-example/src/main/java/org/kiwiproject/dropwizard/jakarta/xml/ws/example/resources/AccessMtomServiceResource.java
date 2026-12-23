@@ -16,7 +16,7 @@ import java.io.UncheckedIOException;
 import java.time.LocalDateTime;
 
 @Path("/mtomclient")
-@Produces(MediaType.APPLICATION_JSON)
+@Produces(MediaType.TEXT_PLAIN)
 public class AccessMtomServiceResource {
 
     final MtomService mtomServiceClient;

@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
  * @see WsdlFirstClientHandler
  */
 @Path("/wsdlfirstclient")
-@Produces(MediaType.APPLICATION_JSON)
+@Produces(MediaType.TEXT_PLAIN)
 public class AccessWsdlFirstServiceResource {
 
     final WsdlFirstService wsdlFirstServiceClient;
