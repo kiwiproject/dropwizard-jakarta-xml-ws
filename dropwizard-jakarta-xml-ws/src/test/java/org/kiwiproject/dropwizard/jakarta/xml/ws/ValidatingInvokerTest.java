@@ -93,7 +93,8 @@ class ValidatingInvokerTest {
         underlying = mock(Invoker.class);
         invoker = new ValidatingInvoker(underlying, Validation.buildDefaultValidatorFactory().getValidator());
         exchange = mock(Exchange.class);
-        when(exchange.getInMessage()).thenReturn(mock(Message.class));
+        var inMessage = mock(Message.class);
+        when(exchange.getInMessage()).thenReturn(inMessage);
         var bindingOperationInfo = mock(BindingOperationInfo.class);
         when(exchange.getBindingOperationInfo()).thenReturn(bindingOperationInfo);
         var operationInfo = mock(OperationInfo.class);
