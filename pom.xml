@@ -124,9 +124,10 @@
     <!--
        NOTE:
        Override the javadoc plugin from kiwi-parent, otherwise javadoc will fail because the generated
-       classes won't be found. For now, disable some doclint checks, and customize the source path to
-       include generated annotations, cxf-generated classes, and classes in delombok (which will still
-       exist because of how the parent POM still runs delombok)
+       classes won't be found. Customize the source path to include classes in delombok (which will
+       still exist because of how the parent POM still runs delombok), generated annotations, and
+       cxf-generated classes. Do not add src/main/java: delombok contains the same classes, and
+       javadoc reports "reference not found" errors when it reads a class twice.
     -->
     <profiles>
         <profile>
@@ -147,13 +148,13 @@
                             </execution>
                         </executions>
                         <configuration>
-                            <!-- TODO: fix these and then re-instate the checks -->
-                            <doclint>all,-missing,-reference</doclint>
+                            <!-- The "missing" check is off: comments are not required on every class and member -->
+                            <doclint>all,-missing</doclint>
 
                             <sourcepath>
-                                ${project.build.sourceDirectory}:${project.build.directory}/generated-sources/annotations:
-                                ${project.build.sourceDirectory}:${project.build.directory}/generated-sources/cxf:
-                                ${project.build.sourceDirectory}:${project.build.directory}/generated-sources/delombok
+                                ${project.build.directory}/generated-sources/delombok:
+                                ${project.build.directory}/generated-sources/annotations:
+                                ${project.build.directory}/generated-sources/cxf
                             </sourcepath>
 
                             <!-- Make JavaDoc understand the "new" tags introduced in Java 8 (!) -->
