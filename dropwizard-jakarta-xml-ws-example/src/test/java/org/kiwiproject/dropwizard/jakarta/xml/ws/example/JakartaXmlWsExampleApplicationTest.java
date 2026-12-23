@@ -63,6 +63,8 @@ class JakartaXmlWsExampleApplicationTest {
 
             assertAll(
                     () -> assertThat(response.statusCode()).isEqualTo(200),
+                    () -> assertThat(response.headers().firstValue("Content-Type"))
+                            .hasValueSatisfying(contentType -> assertThat(contentType).startsWith("text/plain")),
                     () -> assertThat(response.body()).startsWith(expectedPrefix)
             );
         }

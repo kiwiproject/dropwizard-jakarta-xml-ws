@@ -12,7 +12,7 @@ import org.kiwiproject.dropwizard.jakarta.xml.ws.example.ws.JavaFirstService;
  * A Dropwizard resource that invokes JavaFirstService SOAP web service using basic authentication.
  */
 @Path("/javafirstclient")
-@Produces(MediaType.APPLICATION_JSON)
+@Produces(MediaType.TEXT_PLAIN)
 
 public class AccessProtectedServiceResource {
 
