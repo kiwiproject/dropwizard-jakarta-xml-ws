@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import java.io.IOException;
@@ -22,6 +23,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
+import java.util.regex.Pattern;
 
 @DisplayName("JakartaXmlWsExampleApplication")
 @ExtendWith(DropwizardExtensionsSupport.class)
@@ -33,6 +35,8 @@ class JakartaXmlWsExampleApplicationTest {
             "http://org.kiwiproject.dropwizard.example/JavaFirstService";
     private static final String WSDL_FIRST_NAMESPACE =
             "http://org.kiwiproject.dropwizard.jakarta.xml.ws.example.ws/WsdlFirstService";
+
+    private static final Pattern ID_ELEMENT = Pattern.compile("<id>(\\d+)</id>");
 
     private static final int PORT = findFreePort();
     private static final String BASE_URL = "http://localhost:" + PORT;
@@ -47,28 +51,17 @@ class JakartaXmlWsExampleApplicationTest {
     @Nested
     class RestResources {
 
-        @Test
-        void shouldInvokeWsdlFirstService() {
-            var response = get("/wsdlfirstclient");
+        @ParameterizedTest
+        @CsvSource(textBlock = """
+                /wsdlfirstclient, 'Echo response: echo value at '
+                /mtomclient,      'Hello response: Hello, test at '
+                /javafirstclient, 'Hello from the protected service!; principal: johndoe at '
+                """)
+        void shouldInvokeSoapService(String path, String expectedPrefix) {
+            var response = get(path);
 
             assertThat(response.statusCode()).isEqualTo(200);
-            assertThat(response.body()).startsWith("Echo response: echo value at ");
-        }
-
-        @Test
-        void shouldInvokeMtomService() {
-            var response = get("/mtomclient");
-
-            assertThat(response.statusCode()).isEqualTo(200);
-            assertThat(response.body()).startsWith("Hello response: Hello, test at ");
-        }
-
-        @Test
-        void shouldInvokeProtectedJavaFirstService() {
-            var response = get("/javafirstclient");
-
-            assertThat(response.statusCode()).isEqualTo(200);
-            assertThat(response.body()).startsWith("Hello from the protected service!; principal: johndoe at ");
+            assertThat(response.body()).startsWith(expectedPrefix);
         }
     }
 
@@ -149,7 +142,7 @@ class JakartaXmlWsExampleApplicationTest {
             assertThat(createResponse.statusCode()).isEqualTo(200);
             assertThat(createResponse.body()).contains("<fullName>Ann Smith</fullName>");
 
-            var id = createResponse.body().replaceAll("(?s).*<id>(\\d+)</id>.*", "$1");
+            var id = extractId(createResponse.body());
 
             var getResponse = soap(path, DEFAULT_NAMESPACE, "<n:getPerson><arg0>" + id + "</arg0></n:getPerson>");
 
@@ -178,6 +171,12 @@ class JakartaXmlWsExampleApplicationTest {
             assertThat(response.statusCode()).isEqualTo(500);
             assertThat(response.body()).contains("fullName");
         }
+    }
+
+    private static String extractId(String xml) {
+        var matcher = ID_ELEMENT.matcher(xml);
+        assertThat(matcher.find()).describedAs("id element in: %s", xml).isTrue();
+        return matcher.group(1);
     }
 
     private static int findFreePort() {
