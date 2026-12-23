@@ -5,7 +5,6 @@ import jakarta.activation.DataHandler;
 import jakarta.jws.WebService;
 import jakarta.mail.util.ByteArrayDataSource;
 import jakarta.xml.ws.soap.MTOM;
-import org.apache.cxf.helpers.IOUtils;
 import ws.example.ws.xml.jakarta.dropwizard.kiwiproject.org.mtomservice.Hello;
 import ws.example.ws.xml.jakarta.dropwizard.kiwiproject.org.mtomservice.HelloResponse;
 import ws.example.ws.xml.jakarta.dropwizard.kiwiproject.org.mtomservice.MtomService;
@@ -22,8 +21,8 @@ public class MtomServiceImpl implements MtomService {
     @Metered
     @Override
     public HelloResponse hello(Hello parameters) {
-        try {
-            var bytes = IOUtils.readBytesFromStream(parameters.getBinary().getInputStream());
+        try (var inputStream = parameters.getBinary().getInputStream()) {
+            var bytes = inputStream.readAllBytes();
             var response = new HelloResponse();
             response.setTitle(parameters.getTitle());
             response.setBinary(new DataHandler(new ByteArrayDataSource(bytes,
