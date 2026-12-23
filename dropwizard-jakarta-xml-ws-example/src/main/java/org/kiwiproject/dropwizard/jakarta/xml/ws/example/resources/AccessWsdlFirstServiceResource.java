@@ -9,6 +9,7 @@ import ws.example.ws.xml.jakarta.dropwizard.kiwiproject.org.wsdlfirstservice.Obj
 import ws.example.ws.xml.jakarta.dropwizard.kiwiproject.org.wsdlfirstservice.WsdlFirstService;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 /**
  * A Dropwizard resource that invokes WsdlFirstService SOAP web service.
@@ -34,6 +35,6 @@ public class AccessWsdlFirstServiceResource {
 
         var echoResponse = wsdlFirstServiceClient.echo(echo);
 
-        return "Echo response: " + echoResponse.getValue() + " at " + LocalDateTime.now();
+        return "Echo response: " + echoResponse.getValue() + " at " + LocalDateTime.now(ZoneId.systemDefault());
     }
 }

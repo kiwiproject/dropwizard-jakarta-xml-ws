@@ -10,6 +10,7 @@ import jakarta.xml.ws.WebServiceContext;
 
 import java.security.Principal;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 @WebService(name = "JavaFirstService",
         serviceName = "JavaFirstService",
@@ -30,6 +31,6 @@ public class JavaFirstServiceImpl implements JavaFirstService {
         }
 
         var userPrincipal = (Principal) wsContext.getMessageContext().get("dropwizard.jakarta.xml.ws.principal");
-        return in + "; principal: " + userPrincipal.getName() + " at " + LocalDateTime.now();
+        return in + "; principal: " + userPrincipal.getName() + " at " + LocalDateTime.now(ZoneId.systemDefault());
     }
 }

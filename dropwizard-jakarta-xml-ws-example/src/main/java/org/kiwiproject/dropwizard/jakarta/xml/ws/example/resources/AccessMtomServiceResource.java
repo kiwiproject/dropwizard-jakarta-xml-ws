@@ -7,13 +7,14 @@ import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
-import org.apache.cxf.helpers.IOUtils;
 import ws.example.ws.xml.jakarta.dropwizard.kiwiproject.org.mtomservice.MtomService;
 import ws.example.ws.xml.jakarta.dropwizard.kiwiproject.org.mtomservice.ObjectFactory;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 @Path("/mtomclient")
 @Produces(MediaType.TEXT_PLAIN)
@@ -36,10 +37,9 @@ public class AccessMtomServiceResource {
 
         var helloResponse = mtomServiceClient.hello(hello);
 
-        try {
-            return "Hello response: " + helloResponse.getTitle() + ", " +
-                    IOUtils.readStringFromStream(helloResponse.getBinary().getInputStream()) +
-                    " at " + LocalDateTime.now();
+        try (var inputStream = helloResponse.getBinary().getInputStream()) {
+            var content = new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
+            return "Hello response: " + helloResponse.getTitle() + ", " + content + " at " + LocalDateTime.now(ZoneId.systemDefault());
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
