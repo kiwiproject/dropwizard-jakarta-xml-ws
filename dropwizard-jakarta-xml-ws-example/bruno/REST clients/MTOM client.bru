@@ -1,0 +1,16 @@
+meta {
+  name: MTOM client
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/mtomclient
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body: contains Hello response: Hello, test
+}
