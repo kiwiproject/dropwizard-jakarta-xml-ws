@@ -110,7 +110,7 @@ public class JakartaXmlWsExampleApplication extends Application<JakartaXmlWsExam
                 jwsBundle.getClient(
                         new ClientBuilder<>(
                                 WsdlFirstService.class,
-                                "http://localhost:8080/soap/wsdlfirst")
+                                configuration.getClientBaseUrl() + "/soap/wsdlfirst")
                                 .handlers(new WsdlFirstClientHandler()))));
 
         // A RESTful resource that invokes MtomService on localhost
@@ -118,7 +118,7 @@ public class JakartaXmlWsExampleApplication extends Application<JakartaXmlWsExam
                 jwsBundle.getClient(
                         new ClientBuilder<>(
                                 MtomService.class,
-                                "http://localhost:8080/soap/mtom")
+                                configuration.getClientBaseUrl() + "/soap/mtom")
                                 .enableMtom())));
 
         // A RESTful resource that invokes JavaFirstService on localhost and uses basic authentication and
@@ -127,7 +127,7 @@ public class JakartaXmlWsExampleApplication extends Application<JakartaXmlWsExam
                 jwsBundle.getClient(
                         new ClientBuilder<>(
                                 JavaFirstService.class,
-                                "http://localhost:8080/soap/javafirst")
+                                configuration.getClientBaseUrl() + "/soap/javafirst")
                                 .cxfInInterceptors(new LoggingInInterceptor())
                                 .cxfOutInterceptors(new LoggingOutInterceptor()))));
 
