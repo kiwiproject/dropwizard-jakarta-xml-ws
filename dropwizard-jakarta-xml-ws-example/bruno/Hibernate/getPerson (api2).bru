@@ -1,0 +1,31 @@
+meta {
+  name: getPerson (api2)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api2/hibernate
+  body: xml
+  auth: none
+}
+
+headers {
+  Content-Type: text/xml; charset=utf-8
+}
+
+body:xml {
+  <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+                 xmlns:ex="http://ws.example.ws.xml.jakarta.dropwizard.kiwiproject.org/">
+    <soap:Body>
+      <ex:getPerson>
+        <arg0>1</arg0>
+      </ex:getPerson>
+    </soap:Body>
+  </soap:Envelope>
+}
+
+assert {
+  res.status: eq 200
+  res.body: contains fullName
+}

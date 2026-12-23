@@ -1,0 +1,16 @@
+meta {
+  name: Protected Java-first client
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/javafirstclient
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body: contains principal: johndoe
+}

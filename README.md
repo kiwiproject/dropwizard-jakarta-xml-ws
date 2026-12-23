@@ -107,7 +107,7 @@ Hello World
 ```java
 @Metered
 @WebService
-public HelloWorldSOAP {
+public class HelloWorldSOAP {
     @WebMethod
     public String sayHello() {
         return "Hello world!";
@@ -120,16 +120,16 @@ public HelloWorldSOAP {
 ```java
 public class MyApplication extends Application<MyApplicationConfiguration> {
 
-  private JakartaXmlWsBundle<MyApplicationConfiguration> jswBundle = new JakartaXmlWsBundle<>();
+  private JakartaXmlWsBundle<MyApplicationConfiguration> jwsBundle = new JakartaXmlWsBundle<>();
 
     @Override
     public void initialize(Bootstrap<MyApplicationConfiguration> bootstrap) {
-      bootstrap.addBundle(jswBundle);
+      bootstrap.addBundle(jwsBundle);
     }
 
     @Override
     public void run(MyApplicationConfiguration configuration, Environment environment) throws Exception {
-      jswBundle.publishEndpoint(
+      jwsBundle.publishEndpoint(
             new EndpointBuilder("/hello", new HelloWorldSOAP()));
     }
 
@@ -152,61 +152,16 @@ System.out.println(helloWorld.sayHello());
 
 Examples
 --------
-Module `dropwizard-jakarta-xml-ws-example` contains Dropwizard application (`JakartaXmlWsExampleApplication`) with the
-following SOAP
-web services and RESTful resources:
-
-* **SimpleService**: A minimal 'hello world' example.
-
-* **JavaFirstService**: Java first development example. `JavaFirstService` interface uses Jakarta XML Web Services annotations.
-`JavaFirstServiceImpl` contains service implementation instrumented with Metrics annotations. Service is secured with
-basic authentication using `dropwizard-auth`. `BasicAuthenticator` implements Dropwizard `Authenticator`.
-`JavaFirstServiceImpl` accesses authenticated user properties via injected Jakarta XML Web Services `WebServiceContext`.
-
-* **WsdlFirstService**: WSDL first development example. WSDL is stored in `resources/META-INF/WsdlFirstService.wsdl`.
-Code is generated using `cxf-codegen-plugin` which is configured in `pom.xml`. `WsdlFirstServiceImpl` contains service
-implementation with blocking and non-blocking methods. `WsdlFirstServiceHandler` contains server-side Jakarta XML Web Services handler.
-
-* **HibernateExampleService**: `dropwizard-hibernate` example. `HibernateExampleService` implements the service.
-`@UnitOfWork` annotations are used for defining transactional boundaries. `@Valid` annotation is used for parameter
-validation on `createPerson` method. `HibernateExampleService` accesses the database through `PersonDAO`. Embedded H2
-database is used. Database configuration is stored in Dropwizard config file `config.yaml`.
-
-* **MtomService**: WSDL first MTOM attachment example. WSDL is stored in `resources/META-INF/MtomService.wsdl`.
-Code is generated using `cxf-codegen-plugin` which is configured in `pom.xml`. `MtomServiceImpl` contains service
-implementation with MTOM enabled.
-
-* **AccessProtectedServiceResource**: Dropwizard RESTful service which uses `JavaFirstService` client to invoke
-`JavaFirstService` SOAP web service on the same host. User credentials are provided to access protected service.
-
-* **AccessWsdlFirstServiceResource**: Dropwizard RESTful service which uses `WsdlFirstService` client to invoke
-`WsdlFirstService` SOAP web service on the same host. `WsdlFirstClientHandler` contains client-side
-Jakarta XML Web Services handler.
-
-* **AccessMtomServiceResource**: Dropwizard RESTful service which uses `MtomService` client to invoke
-`MtomService` SOAP web service on the same host as an example for client side MTOM support.
-
-* See `JakartaXmlWsExampleApplication` for examples on usage of client side Jakarta XML Web Services handler and CXF
-  interceptors.
-
-### Running the examples:
-
-_Before doing anything else, edit pom.xml in the dropwizard-jakarta-xml-ws root folder and uncomment the
-maven-shade-plugin. This is temporary until the examples are moved into a separate repository._
-
-After cloning the repository, go to the dropwizard-jakarta-xml-ws root folder and run:
+Module `dropwizard-jakarta-xml-ws-example` contains a Dropwizard application that demonstrates Java-first and
+WSDL-first services, basic authentication, Hibernate, MTOM, handlers, CXF interceptors and web service clients.
+To start it, run this from the root of the repository:
 
 ```bash
-mvn package
+./run-examples.sh
 ```
 
-To run the example service:
-
-```bash
-java -jar \
-  dropwizard-jakarta-xml-ws-example/target/dropwizard-jakarta-xml-ws-example-[version].jar \
-  server dropwizard-jakarta-xml-ws-example/config.yaml
-```
+See the [examples README](dropwizard-jakarta-xml-ws-example/README.md) for the list of services and ways to
+call them.
 
 Notes
 -----
@@ -221,8 +176,6 @@ configuration:
     <resource>META-INF/cxf/bus-extensions.txt</resource>
 </transformer>
 ```
-
-For example on building fat jar, see `dropwizard-jakarta-xml-ws-example/pom.xml`.
 
 When using Gradle and a recent version of [shadowJar](https://github.com/johnrengelman/shadow) use the following snippet:
 
