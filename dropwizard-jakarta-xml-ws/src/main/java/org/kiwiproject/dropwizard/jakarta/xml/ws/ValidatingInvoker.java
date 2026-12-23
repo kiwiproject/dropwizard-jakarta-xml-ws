@@ -28,7 +28,7 @@ import java.util.List;
 public class ValidatingInvoker extends AbstractInvoker {
 
     private static final Class<?>[] EMPTY_CLASS_ARRAY = {};
-    private static final Class<?>[] DEFAULT_GROUP_ARRAY = new Class<?>[] { Default.class };
+    private static final Class<?>[] DEFAULT_GROUP_ARRAY = { Default.class };
 
     private final Validator validator;
 

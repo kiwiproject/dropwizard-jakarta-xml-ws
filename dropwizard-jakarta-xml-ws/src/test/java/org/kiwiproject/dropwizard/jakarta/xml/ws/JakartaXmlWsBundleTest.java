@@ -44,9 +44,11 @@ class JakartaXmlWsBundleTest {
 
         when(environment.servlets()).thenReturn(servletEnvironment);
         when(environment.lifecycle()).thenReturn(lifecycleEnvironment);
-        when(bootstrap.getMetricRegistry()).thenReturn(mock(MetricRegistry.class));
+        var metricRegistry = mock(MetricRegistry.class);
+        when(bootstrap.getMetricRegistry()).thenReturn(metricRegistry);
         when(servletEnvironment.addServlet(anyString(), any(HttpServlet.class))).thenReturn(servlet);
-        when(jwsEnvironment.buildServlet()).thenReturn(mock(HttpServlet.class));
+        var httpServlet = mock(HttpServlet.class);
+        when(jwsEnvironment.buildServlet()).thenReturn(httpServlet);
         when(jwsEnvironment.getDefaultPath()).thenReturn("/soap");
     }
 
