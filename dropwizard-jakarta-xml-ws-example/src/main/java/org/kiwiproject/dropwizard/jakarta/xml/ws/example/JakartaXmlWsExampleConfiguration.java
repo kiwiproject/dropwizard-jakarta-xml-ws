@@ -13,7 +13,19 @@ public class JakartaXmlWsExampleConfiguration extends Configuration {
     @JsonProperty
     private DataSourceFactory database = new DataSourceFactory();
 
+    /**
+     * The base URL the example REST resources use to call the SOAP services in this application.
+     * Change this if you change the application connector port.
+     */
+    @NotNull
+    @JsonProperty
+    private String clientBaseUrl = "http://localhost:8080";
+
     public DataSourceFactory getDatabaseConfiguration() {
         return database;
+    }
+
+    public String getClientBaseUrl() {
+        return clientBaseUrl;
     }
 }

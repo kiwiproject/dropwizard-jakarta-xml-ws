@@ -1,0 +1,14 @@
+server:
+  applicationConnectors:
+    - type: http
+      port: 8080 # overridden by the test with a free port
+  adminConnectors:
+    - type: http
+      port: 0
+database:
+  driverClass: org.h2.Driver
+  url: jdbc:h2:mem:/ExampleAppTestDB;DB_CLOSE_DELAY=-1;
+  user: sa
+  password: sa
+logging:
+  level: WARN

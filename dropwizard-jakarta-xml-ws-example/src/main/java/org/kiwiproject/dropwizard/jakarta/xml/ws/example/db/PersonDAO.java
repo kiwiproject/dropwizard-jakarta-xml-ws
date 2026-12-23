@@ -23,7 +23,6 @@ public class PersonDAO extends AbstractDAO<Person> {
             session.beginTransaction();
             session.createNativeQuery("create table people(id bigint primary key auto_increment not null, " +
                     "fullname varchar(256) not null, jobtitle varchar(256) not null);", Void.class).executeUpdate();
-            session.createNativeQuery("create sequence hibernate_sequence", Void.class).executeUpdate();
         } finally {
             session.getTransaction().commit();
             session.close();
