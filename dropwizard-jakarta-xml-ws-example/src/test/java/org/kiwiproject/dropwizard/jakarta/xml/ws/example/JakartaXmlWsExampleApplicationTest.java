@@ -1,6 +1,7 @@
 package org.kiwiproject.dropwizard.jakarta.xml.ws.example;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertAll;
 
 import io.dropwizard.testing.ConfigOverride;
 import io.dropwizard.testing.ResourceHelpers;
@@ -60,8 +61,10 @@ class JakartaXmlWsExampleApplicationTest {
         void shouldInvokeSoapService(String path, String expectedPrefix) {
             var response = get(path);
 
-            assertThat(response.statusCode()).isEqualTo(200);
-            assertThat(response.body()).startsWith(expectedPrefix);
+            assertAll(
+                    () -> assertThat(response.statusCode()).isEqualTo(200),
+                    () -> assertThat(response.body()).startsWith(expectedPrefix)
+            );
         }
     }
 
@@ -73,8 +76,10 @@ class JakartaXmlWsExampleApplicationTest {
         void shouldEcho(String path) {
             var response = soap(path, DEFAULT_NAMESPACE, "<n:echo><arg0>howdy</arg0></n:echo>");
 
-            assertThat(response.statusCode()).isEqualTo(200);
-            assertThat(response.body()).contains("<return>howdy</return>");
+            assertAll(
+                    () -> assertThat(response.statusCode()).isEqualTo(200),
+                    () -> assertThat(response.body()).contains("<return>howdy</return>")
+            );
         }
     }
 
@@ -87,8 +92,10 @@ class JakartaXmlWsExampleApplicationTest {
         void shouldEchoWithPrincipal_WhenCredentialsAreValid() {
             var response = soap("/soap/javafirst", JAVA_FIRST_NAMESPACE, ECHO, "janedoe", "secret");
 
-            assertThat(response.statusCode()).isEqualTo(200);
-            assertThat(response.body()).contains("howdy; principal: janedoe at ");
+            assertAll(
+                    () -> assertThat(response.statusCode()).isEqualTo(200),
+                    () -> assertThat(response.body()).contains("howdy; principal: janedoe at ")
+            );
         }
 
         @Test
@@ -110,8 +117,10 @@ class JakartaXmlWsExampleApplicationTest {
             var response = soap("/soap/javafirst", JAVA_FIRST_NAMESPACE,
                     "<n:Echo><EchoParameter> </EchoParameter></n:Echo>", "janedoe", "secret");
 
-            assertThat(response.statusCode()).isEqualTo(500);
-            assertThat(response.body()).contains("Invalid parameter");
+            assertAll(
+                    () -> assertThat(response.statusCode()).isEqualTo(500),
+                    () -> assertThat(response.body()).contains("Invalid parameter")
+            );
         }
     }
 
@@ -123,8 +132,10 @@ class JakartaXmlWsExampleApplicationTest {
             var response = soap("/soap/wsdlfirst", WSDL_FIRST_NAMESPACE,
                     "<n:NonBlockingEcho><value>howdy</value></n:NonBlockingEcho>");
 
-            assertThat(response.statusCode()).isEqualTo(200);
-            assertThat(response.body()).contains("Non-blocking: howdy");
+            assertAll(
+                    () -> assertThat(response.statusCode()).isEqualTo(200),
+                    () -> assertThat(response.body()).contains("Non-blocking: howdy")
+            );
         }
     }
 
@@ -139,28 +150,36 @@ class JakartaXmlWsExampleApplicationTest {
                       <arg0><fullName>Ann Smith</fullName><jobTitle>Developer</jobTitle></arg0>
                     </n:createPerson>""");
 
-            assertThat(createResponse.statusCode()).isEqualTo(200);
-            assertThat(createResponse.body()).contains("<fullName>Ann Smith</fullName>");
+            assertAll(
+                    () -> assertThat(createResponse.statusCode()).isEqualTo(200),
+                    () -> assertThat(createResponse.body()).contains("<fullName>Ann Smith</fullName>")
+            );
 
             var id = extractId(createResponse.body());
 
             var getResponse = soap(path, DEFAULT_NAMESPACE, "<n:getPerson><arg0>" + id + "</arg0></n:getPerson>");
 
-            assertThat(getResponse.statusCode()).isEqualTo(200);
-            assertThat(getResponse.body()).contains("<id>" + id + "</id>", "<jobTitle>Developer</jobTitle>");
+            assertAll(
+                    () -> assertThat(getResponse.statusCode()).isEqualTo(200),
+                    () -> assertThat(getResponse.body()).contains("<id>" + id + "</id>", "<jobTitle>Developer</jobTitle>")
+            );
 
             var listResponse = soap(path, DEFAULT_NAMESPACE, "<n:getPersons/>");
 
-            assertThat(listResponse.statusCode()).isEqualTo(200);
-            assertThat(listResponse.body()).contains("<id>" + id + "</id>");
+            assertAll(
+                    () -> assertThat(listResponse.statusCode()).isEqualTo(200),
+                    () -> assertThat(listResponse.body()).contains("<id>" + id + "</id>")
+            );
         }
 
         @Test
         void shouldReturnFault_WhenPersonDoesNotExist() {
             var response = soap("/soap/hibernate", DEFAULT_NAMESPACE, "<n:getPerson><arg0>999999</arg0></n:getPerson>");
 
-            assertThat(response.statusCode()).isEqualTo(500);
-            assertThat(response.body()).contains("Person with id 999999 not found");
+            assertAll(
+                    () -> assertThat(response.statusCode()).isEqualTo(500),
+                    () -> assertThat(response.body()).contains("Person with id 999999 not found")
+            );
         }
 
         @Test
@@ -168,8 +187,10 @@ class JakartaXmlWsExampleApplicationTest {
             var response = soap("/soap/hibernate", DEFAULT_NAMESPACE,
                     "<n:createPerson><arg0><jobTitle>Developer</jobTitle></arg0></n:createPerson>");
 
-            assertThat(response.statusCode()).isEqualTo(500);
-            assertThat(response.body()).contains("fullName");
+            assertAll(
+                    () -> assertThat(response.statusCode()).isEqualTo(500),
+                    () -> assertThat(response.body()).contains("fullName")
+            );
         }
     }
 
